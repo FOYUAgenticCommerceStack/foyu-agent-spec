@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use or refer to the FOYU Agent Spec, please cite it as below."
+title: "FOYU Agent Spec"
+version: "0.2.0"
+date-released: "2026-11-28"
+abstract: "The rules, manifest schema, run-record proof format and verifier for FOYU commerce agents."
+authors:
+  - name: "FOYU"
+    website: "https://foyu.ai"
+repository-code: "https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec"
+url: "https://foyu.ai/developers"
+license: Apache-2.0
+keywords: [agentic commerce, AI agents, agent specification, verifiable records, Ed25519]

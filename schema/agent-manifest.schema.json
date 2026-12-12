@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FOYUAgenticCommerceStack/foyu-agent-spec/blob/main/schema/agent-manifest.schema.json",
+  "title": "FOYU agent manifest (foyu-agent/0.2)",
+  "description": "The part of a FOYU agent that its manifest hash covers (spec section 3). Identity, owner and stage sit on the agent record next to it.",
+  "type": "object",
+  "required": ["skill", "params", "everyHours", "limits", "notify", "writer"],
+  "additionalProperties": false,
+  "properties": {
+    "skill": { "type": "string", "minLength": 1, "description": "Key of one skill from the catalogue." },
+    "params": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean"] } },
+    "everyHours": { "type": "number", "minimum": 0, "description": "Hours between scheduled runs; 0 = only when someone presses Run." },
+    "limits": { "$ref": "#/$defs/limits" },
+    "notify": { "type": "boolean" },
+    "writer": { "enum": ["rules", "claude"], "description": "Who writes the agent's words. The model writes words only, never decisions (R1)." },
+    "brain": { "enum": ["rules", "claude"], "description": "Who does the agent's work. Missing = rules." },
+    "pings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "perDay": { "type": "integer", "minimum": 0 },
+        "quietStart": { "type": "integer", "minimum": 0, "maximum": 23 },
+        "quietEnd": { "type": "integer", "minimum": 0, "maximum": 23 },
+        "tz": { "type": "string" }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "required": ["tools", "hosts"],
+      "additionalProperties": false,
+      "properties": {
+        "tools": { "type": "array", "items": { "type": "string" }, "description": "Host ports a run may call; only ever a subset of the skill's own." },
+        "hosts": { "type": "array", "items": { "type": "string" }, "description": "Outside hosts a run may reach; none by default." }
+      }
+    }
+  },
+  "$defs": {
+    "limits": {
+      "type": "object",
+      "description": "The agent's own limits (spec section 6). They only ever narrow the owner's signed mandate (R3). Amounts are integers in minor units.",
+      "required": ["perOrderMinor", "monthlyMinor", "autoBuy", "maxActions"],
+      "additionalProperties": false,
+      "properties": {
+        "perOrderMinor": { "type": "integer", "minimum": 0 },
+        "monthlyMinor": { "type": "integer", "minimum": 0 },
+        "autoBuy": { "type": "boolean", "description": "May the agent act without asking (the spec's autoAct), only inside the owner's mandate." },
+        "maxActions": { "type": "integer", "minimum": 0, "description": "Most actions in one run (the spec's maxActionsPerRun)." },
+        "maxCostUsd": { "type": "number", "minimum": 0.001, "maximum": 5, "description": "Cost cap for one run's model calls. Never a wallet." },
+        "maxCostUsdPerDay": { "type": "number", "minimum": 0.001, "maximum": 100, "description": "Cost cap per UTC day. Never a wallet." }
+      }
+    }
+  }
+}
