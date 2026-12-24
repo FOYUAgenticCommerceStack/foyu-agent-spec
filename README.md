@@ -24,8 +24,8 @@ npx foyu-verify records.json engine-public-key.pem
 Try it with the example records and key that come with the package. It prints one `ok` line for each of the three records:
 
 ```bash
-cd node_modules/@foyu/agent-spec/vectors
-npx foyu-verify example-records.json example-public-key.pem
+npx foyu-verify node_modules/@foyu/agent-spec/vectors/example-records.json \
+  node_modules/@foyu/agent-spec/vectors/example-public-key.pem
 ```
 
 ```ts
