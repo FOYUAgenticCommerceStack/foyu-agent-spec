@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { canonicalJson, keyFingerprint, recordHash, verifyRunChain, verifyRunRecord } from "../../dist/index.js";
 
 const v = JSON.parse(readFileSync(new URL("../../vectors/run-records.json", import.meta.url), "utf8"));
@@ -32,4 +34,22 @@ test("one record checks in well under 10 seconds", () => {
   const t = performance.now();
   verifyRunRecord({ ...v.good[0], publicKeyPem: v.publicKeyPem });
   assert.ok(performance.now() - t < 10_000);
+});
+
+const at = (p) => fileURLToPath(new URL(`../../${p}`, import.meta.url));
+const run = (...args) => spawnSync(process.execPath, [at("dist/cli.js"), ...args], { encoding: "utf8" });
+
+test("the command checks the example records with the example key", () => {
+  const r = run(at("vectors/example-records.json"), at("vectors/example-public-key.pem"));
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout.trim().split("\n").filter((l) => l.startsWith("ok")).length, 3);
+});
+
+test("the command explains a file it can't use instead of crashing", () => {
+  for (const file of ["vectors/run-records.json", "vectors/nothing-here.json", "README.md"]) {
+    const r = run(at(file), at("vectors/example-public-key.pem"));
+    assert.equal(r.status, 2, file);
+    assert.match(r.stderr, /Usage: foyu-verify/);
+    assert.doesNotMatch(r.stderr, /TypeError|SyntaxError/);
+  }
 });

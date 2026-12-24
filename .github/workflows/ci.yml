@@ -12,6 +12,13 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: npm test
+      - name: Installs from GitHub and imports, as the README says
+        run: |
+          git config --global --add safe.directory '*'
+          mkdir /tmp/try && cd /tmp/try && npm init -y >/dev/null
+          npm install "git+file://$GITHUB_WORKSPACE#$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+          node --input-type=module -e "const m = await import('@foyu/agent-spec'); if (!m.verifyRunChain) process.exit(1)"
+          npx foyu-verify node_modules/@foyu/agent-spec/vectors/example-records.json node_modules/@foyu/agent-spec/vectors/example-public-key.pem
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Python verifier (written from the spec alone)

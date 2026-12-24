@@ -1,0 +1,68 @@
+[
+  {
+    "record": {
+      "runId": "run_example_1",
+      "agentId": "agt_example_restock",
+      "version": 3,
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stage": "sandbox",
+      "trigger": "schedule",
+      "slot": "2026-12-12T01:00Z",
+      "startedAt": "2026-12-12T01:00:01.000Z",
+      "finishedAt": "2026-12-12T01:00:02.500Z",
+      "status": "ok",
+      "summary": "Nothing to restock.",
+      "actions": [],
+      "model": "rules",
+      "prevHash": null
+    },
+    "recordHash": "sha256:1d65b3f8b75b10ab4970abc7aa363ecb704f94db9ffc92c6c52ae0ace1e66173",
+    "signature": "wl-sUrMCsqxrjEvVI9xPR4lzGgzXqD72RMJbAmvOSGMV3w8uduY008U31PScLsmmbir3vAVp2u574QMTiTUrAQ"
+  },
+  {
+    "record": {
+      "runId": "run_example_2",
+      "agentId": "agt_example_restock",
+      "version": 3,
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stage": "sandbox",
+      "trigger": "manual",
+      "slot": "2026-12-12T02:00Z",
+      "startedAt": "2026-12-12T02:00:01.000Z",
+      "finishedAt": "2026-12-12T02:00:02.500Z",
+      "status": "ok",
+      "summary": "Nothing to restock.",
+      "actions": [],
+      "model": "rules",
+      "prevHash": "sha256:1d65b3f8b75b10ab4970abc7aa363ecb704f94db9ffc92c6c52ae0ace1e66173"
+    },
+    "recordHash": "sha256:ae8434efca0471ffdb2283df4b4286ed78635e5068f216d2d2bfddc9854fcd85",
+    "signature": "4SlmN08qxC92Mdj4feVE4iOr5OND6eBsKRwa3d2qNp5_hj7O7Ds31ciib-BGViDiQl0JNqTC7h5Wv6rBvVp-AQ"
+  },
+  {
+    "record": {
+      "runId": "run_example_3",
+      "agentId": "agt_example_restock",
+      "version": 3,
+      "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "stage": "sandbox",
+      "trigger": "schedule",
+      "slot": "2026-12-12T03:00Z",
+      "startedAt": "2026-12-12T03:00:01.000Z",
+      "finishedAt": "2026-12-12T03:00:02.500Z",
+      "status": "asked",
+      "summary": "Oat milk is over the per-order limit; asked the owner.",
+      "actions": [
+        {
+          "kind": "ask",
+          "detail": "Approve 2 x oat milk, S$9.80",
+          "done": false
+        }
+      ],
+      "model": "rules",
+      "prevHash": "sha256:ae8434efca0471ffdb2283df4b4286ed78635e5068f216d2d2bfddc9854fcd85"
+    },
+    "recordHash": "sha256:2fbef7107efc58f489085a1e092686a3abcf0b5a88ecd530086cc3777e118ceb",
+    "signature": "Otk57bmKZ_xb9ZcBaCpKfwhuYVONV2mKNrC__2ZpqNTrwEKeUbxgsNVzzhTTkytjKMb7wlPNpvu0ZBuSDjNTAQ"
+  }
+]
