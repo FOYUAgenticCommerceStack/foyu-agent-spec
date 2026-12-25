@@ -81,7 +81,7 @@ A skill MUST behave the same in every stage, except that in Sandbox it reports w
 Two layers, always both:
 
 1. **The owner's mandate.** For a shopper: the limits they signed with their passkey (per order, per month, auto-approve below, categories, merchants). For a store or programme: its published terms (discount cap, quote floor, perk cap). FOYU Magister checks this on every order.
-2. **The agent's limits** (in the manifest): `perOrderMinor`, `monthlyMinor`, `maxActionsPerRun`, `autoAct` (may it act without asking), optional `categories`, `merchants`, `expiresAt`. The engine checks these before it even asks Magister.
+2. **The agent's limits** (in the manifest): `perOrderMinor`, `monthlyMinor`, `maxActions`, `autoBuy` (may it act without asking), optional `categories`, `merchants`, `expiresAt`. The engine checks these before it even asks Magister.
 3. **The run's cost cap** (optional `maxCostUsd` in the limits, US$0.001 to US$5; default set by the engine, US$0.10 in FOYU Trust). A cap on what one run may spend on model calls at list prices, set by the owner. It is never a wallet and moves no money. A run that reaches it ends: no second model, no further tool rounds where the host supports it, an `agent_run_cost_cap` event, and a note asking the owner whether to raise the cap. Every attempt in a run is priced at its own model's list price; a model missing from the price table is counted at the highest list price, never at zero.
 4. **The agent's daily compute cap** (optional `maxCostUsdPerDay`, US$0.001 to US$100, per UTC day). Also a cost cap set by the owner, never a wallet. Each run's cap is narrowed to what is left of the day. Once the day's cap is reached, runs do not start: the run is recorded as blocked, an `agent_period_cost_cap` event is written (one idempotency key per agent per day) and the owner is asked, through the outbox.
 
@@ -93,8 +93,8 @@ Every attempted action gets one of three deterministic outcomes:
 
 | Outcome | When | What happens |
 |---|---|---|
-| **Allow** | Inside the agent's limits, `autoAct` is on, and Magister allows it | The action runs; the decision id is recorded |
-| **Ask** | Over an agent limit, `autoAct` is off, or Magister asks | The owner gets a request in the app; nothing happens until they say yes (passkey or Face ID for money) |
+| **Allow** | Inside the agent's limits, `autoBuy` is on, and Magister allows it | The action runs; the decision id is recorded |
+| **Ask** | Over an agent limit, `autoBuy` is off, or Magister asks | The owner gets a request in the app; nothing happens until they say yes (passkey or Face ID for money) |
 | **Deny** | Magister denies, the store refuses, or a kill switch is on | Nothing happens; the reason is recorded |
 
 By effect: `read` never asks. `notify` never asks, but every ping goes through the owner's **outbox**: never in the owner's quiet hours (default 22:00 to 07:00 in their time zone), at most `perDay` pings in 24 hours (default 3), never the same ping twice in 24 hours; what waits goes out as one digest when quiet hours end. A card is never lost, only its ping waits. `write` (a quote, a reply, accepting a deal) runs only within the owner's published terms and only in Live. `money` always goes through Magister's policy engine and FOYU Pay, with the decision id (R2). The model never takes part in this choice (R1).

@@ -17,8 +17,15 @@
 ## Check a run record
 
 ```bash
-npm install @foyu/agent-spec
+npm install github:FOYUAgenticCommerceStack/foyu-agent-spec
 npx foyu-verify records.json engine-public-key.pem
+```
+
+Try it with the example records and key that come with the package. It prints one `ok` line for each of the three records:
+
+```bash
+npx foyu-verify node_modules/@foyu/agent-spec/vectors/example-records.json \
+  node_modules/@foyu/agent-spec/vectors/example-public-key.pem
 ```
 
 ```ts
@@ -28,7 +35,7 @@ const result = verifyRunRecord({ record, recordHash, signature, publicKeyPem, pr
 // { ok, hashOk, signatureOk, chainOk }
 ```
 
-The package is not on npm yet; until it is, clone this repository and run `npm install && npm test`.
+The package is not on npm yet, so npm fetches it from GitHub and builds it as it installs. It needs Node 20 or later.
 
 ## FAQ
 

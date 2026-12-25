@@ -15,6 +15,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
     "test": "npm run build && node --test verifier/test/vectors.test.mjs && node scripts/check-schema.mjs"
   },
   "devDependencies": { "@types/node": "^22.10.0", "ajv": "^8.17.1", "typescript": "^5.7.2" }

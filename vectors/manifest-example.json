@@ -1,6 +1,6 @@
 {
-  "skill": "shopper.restock",
-  "params": { "item": "Oat milk 1 L", "below": 2 },
+  "skill": "restock",
+  "params": { "intent": "Oat milk 1 L" },
   "everyHours": 24,
   "limits": { "perOrderMinor": 1500, "monthlyMinor": 6000, "autoBuy": false, "maxActions": 1, "maxCostUsd": 0.1 },
   "notify": true,
