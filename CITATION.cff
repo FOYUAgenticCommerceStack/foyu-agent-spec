@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use or refer to the FOYU Agent Spec, please cite it as below."
 title: "FOYU Agent Spec"
-version: "0.2.0"
+version: "0.2.1"
 date-released: "2026-11-28"
-abstract: "The rules, manifest schema, run-record proof format and verifier for FOYU commerce agents."
+abstract: "The rules, setup schema, run-record proof format and verifier for FOYU commerce agents."
 authors:
   - name: "FOYU"
     website: "https://foyu.ai"

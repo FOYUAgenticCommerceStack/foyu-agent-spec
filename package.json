@@ -1,7 +1,7 @@
 {
   "name": "@foyu/agent-spec",
-  "version": "0.2.0",
-  "description": "FOYU Agent Spec v0.2: the rules, manifest schema and run-record verifier for FOYU commerce agents.",
+  "version": "0.2.1",
+  "description": "FOYU Agent Spec v0.2: the rules, setup schema and run-record verifier for FOYU commerce agents.",
   "license": "Apache-2.0",
   "type": "module",
   "homepage": "https://foyu.ai/developers",
@@ -9,7 +9,7 @@
   "keywords": ["foyu", "agentic-commerce", "ai-agents", "agent-spec", "ed25519", "verifiable-records", "mcp", "a2a"],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./schema/agent-manifest.schema.json": "./schema/agent-manifest.schema.json" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }, "./schema/agent-setup.schema.json": "./schema/agent-setup.schema.json" },
   "bin": { "foyu-verify": "./dist/cli.js" },
   "files": ["dist", "schema", "spec", "vectors"],
   "engines": { "node": ">=20" },
